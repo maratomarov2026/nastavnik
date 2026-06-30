@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Наставничество и управление командой</title>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --surface: #1a1d27;
+      --surface2: #222535;
+      --border: #2e3248;
+      --accent: #6c63ff;
+      --accent2: #a78bfa;
+      --gold: #f4c542;
+      --text: #e8eaf6;
+      --muted: #8b8fa8;
+      --success: #4ade80;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* NAV */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(15,17,23,.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 2rem; height: 60px;
+    }
+    .nav-logo { font-weight: 700; font-size: 1.05rem; color: var(--accent2); letter-spacing: .03em; }
+    .nav-links { display: flex; gap: 1.6rem; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none; font-size: .9rem;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    /* HERO */
+    .hero {
+      text-align: center; padding: 5rem 1rem 3rem;
+      background: radial-gradient(ellipse 80% 50% at 50% 0%, rgba(108,99,255,.18) 0%, transparent 70%);
+    }
+    .hero-badge {
+      display: inline-block; padding: .35rem 1rem;
+      background: rgba(108,99,255,.15); border: 1px solid rgba(108,99,255,.35);
+      border-radius: 50px; font-size: .78rem; color: var(--accent2);
+      margin-bottom: 1.5rem; letter-spacing: .06em; text-transform: uppercase;
+    }
+    .hero h1 { font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 800; line-height: 1.2; margin-bottom: 1rem; }
+    .hero h1 span { color: var(--accent2); }
+    .hero p { color: var(--muted); max-width: 580px; margin: 0 auto 2.5rem; line-height: 1.7; }
+    .btn-primary {
+      display: inline-block; padding: .8rem 2rem;
+      background: var(--accent); color: #fff; border-radius: 50px;
+      font-weight: 600; text-decoration: none; font-size: .95rem;
+      transition: background .2s, transform .15s;
+    }
+    .btn-primary:hover { background: #5a52e0; transform: translateY(-1px); }
+
+    /* SECTIONS */
+    section { padding: 4rem 1rem; max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      text-transform: uppercase; font-size: .75rem; letter-spacing: .1em;
+      color: var(--accent2); margin-bottom: .6rem;
+    }
+    h2 { font-size: 1.7rem; font-weight: 700; margin-bottom: .5rem; }
+    .section-sub { color: var(--muted); margin-bottom: 2.5rem; line-height: 1.65; max-width: 620px; }
+
+    /* FRAMEWORK GRID */
+    .framework-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.2rem;
+    }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.5rem;
+      transition: border-color .2s, transform .2s;
+    }
+    .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .card-num {
+      width: 32px; height: 32px; border-radius: 8px;
+      background: rgba(108,99,255,.2); color: var(--accent2);
+      font-weight: 700; font-size: .85rem;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1rem;
+    }
+    .card h3 { font-size: 1rem; font-weight: 600; margin-bottom: .6rem; }
+    .card p { color: var(--muted); font-size: .88rem; line-height: 1.65; }
+    .card ul { color: var(--muted); font-size: .88rem; line-height: 1.8; padding-left: 1.2rem; margin-top: .5rem; }
+
+    /* SELF-ASSESSMENT */
+    #assessment { background: var(--surface); border-radius: 20px; padding: 2.5rem; max-width: 1100px; margin: 0 auto 4rem; }
+    .assessment-groups { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+    @media (max-width: 700px) { .assessment-groups { grid-template-columns: 1fr; } }
+    .group-title {
+      font-size: .8rem; text-transform: uppercase; letter-spacing: .1em;
+      color: var(--accent2); margin-bottom: 1.2rem; padding-bottom: .5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .criterion { margin-bottom: 1.4rem; }
+    .criterion-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: .5rem; }
+    .criterion-name { font-size: .9rem; font-weight: 500; }
+    .criterion-val {
+      width: 36px; height: 36px; border-radius: 8px;
+      background: var(--surface2); color: var(--accent2);
+      font-weight: 700; font-size: 1rem;
+      display: flex; align-items: center; justify-content: center;
+      transition: background .2s;
+    }
+    input[type=range] {
+      width: 100%; -webkit-appearance: none; height: 6px;
+      border-radius: 3px; background: var(--border); outline: none;
+    }
+    input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none; width: 18px; height: 18px; border-radius: 50%;
+      background: var(--accent); cursor: pointer; transition: transform .15s;
+    }
+    input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.25); }
+    .range-labels { display: flex; justify-content: space-between; font-size: .73rem; color: var(--muted); margin-top: .25rem; }
+
+    .assess-actions { margin-top: 2rem; display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
+    .btn-outline {
+      padding: .7rem 1.6rem; border: 1px solid var(--accent);
+      color: var(--accent2); background: transparent; border-radius: 50px;
+      font-size: .9rem; font-weight: 600; cursor: pointer; transition: background .2s;
+    }
+    .btn-outline:hover { background: rgba(108,99,255,.15); }
+    .btn-filled {
+      padding: .7rem 1.8rem; background: var(--accent); color: #fff;
+      border: none; border-radius: 50px; font-size: .9rem; font-weight: 600;
+      cursor: pointer; transition: background .2s;
+    }
+    .btn-filled:hover { background: #5a52e0; }
+
+    /* RESULTS */
+    #results {
+      display: none; background: var(--surface2); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 2rem; margin-top: 2rem;
+    }
+    #results h3 { margin-bottom: 1.2rem; font-size: 1.1rem; color: var(--accent2); }
+    .scores-visual { display: flex; gap: .8rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+    .score-chip {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; padding: .5rem .9rem; font-size: .83rem;
+    }
+    .score-chip span { color: var(--accent2); font-weight: 700; margin-left: .4rem; }
+    .feedback-text { color: var(--muted); line-height: 1.75; font-size: .92rem; white-space: pre-line; }
+    .radar-wrap { display: flex; justify-content: center; margin: 1.5rem 0; }
+
+    /* QUOTES */
+    .quotes-tabs { display: flex; gap: .6rem; margin-bottom: 1.8rem; flex-wrap: wrap; }
+    .tab-btn {
+      padding: .45rem 1.1rem; border-radius: 50px;
+      border: 1px solid var(--border); background: var(--surface);
+      color: var(--muted); font-size: .85rem; cursor: pointer; transition: all .2s;
+    }
+    .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .quotes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.2rem; }
+    .quote-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.4rem;
+      transition: border-color .2s; cursor: default;
+    }
+    .quote-card:hover { border-color: var(--gold); }
+    .quote-text {
+      font-size: .92rem; line-height: 1.7; color: var(--text);
+      margin-bottom: 1rem; font-style: italic;
+    }
+    .quote-text::before { content: '\201C'; color: var(--gold); font-size: 1.4rem; line-height: 0; vertical-align: -.2em; margin-right: .15em; }
+    .quote-author { font-size: .8rem; color: var(--gold); font-weight: 600; }
+    .quote-role { font-size: .76rem; color: var(--muted); margin-top: .2rem; }
+    [data-group] { display: none; }
+    [data-group].visible { display: contents; }
+
+    /* FOOTER */
+    footer {
+      text-align: center; padding: 2.5rem 1rem;
+      border-top: 1px solid var(--border); color: var(--muted); font-size: .82rem;
+    }
+
+    /* SCROLL FADE */
+    .fade-in { opacity: 0; transform: translateY(18px); transition: opacity .5s, transform .5s; }
+    .fade-in.visible { opacity: 1; transform: none; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo">Наставник</span>
+  <div class="nav-links">
+    <a href="#framework">Рамка</a>
+    <a href="#assessment">Самооценка</a>
+    <a href="#quotes">Цитаты</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">Инструмент команды и роста</div>
+  <h1>Управление командой<br>и <span>личное наставничество</span></h1>
+  <p>Пять принципов эффективной команды, самооценка по восьми критериям и обратная связь от наставника.</p>
+  <a href="#assessment" class="btn-primary">Пройти самооценку</a>
+</div>
+
+<!-- FRAMEWORK -->
+<section id="framework">
+  <div class="section-label">Основа</div>
+  <h2>Пять разделов управления командой</h2>
+  <p class="section-sub">Каждый раздел решает одну конкретную проблему — от размытых правил до «теневых» стратегических дискуссий.</p>
+  <div class="framework-grid fade-in">
+    <div class="card">
+      <div class="card-num">01</div>
+      <h3>Общая рамка работы</h3>
+      <p>Один документ — не больше одной страницы. Фиксирует:</p>
+      <ul>
+        <li>Зачем существует команда (1–2 предложения)</li>
+        <li>Кто и когда принимает решения единолично</li>
+        <li>Какое поведение приветствуется</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-num">02</div>
+      <h3>Канализация амбиций</h3>
+      <p>Здоровая амбиция без ясности превращается в конкуренцию. Решение:</p>
+      <ul>
+        <li>Публичные OKR, которые не пересекаются</li>
+        <li>Возможность презентовать выводы широкой аудитории</li>
+        <li>Прозрачные критерии роста и продвижения</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-num">03</div>
+      <h3>Эмпатия как навык</h3>
+      <p>Письменная асинхронная обратная связь как тренировка:</p>
+      <ul>
+        <li>Что сработало / что было сложно / что предлагаю</li>
+        <li>Ретро раз в 2–4 недели: факты → интерпретация → предложение</li>
+        <li>Снижает защитную реакцию у аналитиков</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-num">04</div>
+      <h3>Масштабное мышление в рутине</h3>
+      <p>Формат раз в месяц-квартал — честный разбор направления:</p>
+      <ul>
+        <li>Куда движемся, что изменилось снаружи</li>
+        <li>Какие риски актуальны</li>
+        <li>Не отчёт о прогрессе, а стратегический разговор</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-num">05</div>
+      <h3>Письменная культура</h3>
+      <p>Каждое значимое решение фиксируется с обоснованием:</p>
+      <ul>
+        <li>«Решили X, потому что Y»</li>
+        <li>«Рассматривали Z, отклонили, потому что…»</li>
+        <li>Снижает конфликты задним числом, создаёт базу знаний</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SELF-ASSESSMENT -->
+<div style="max-width:1100px; margin:0 auto; padding: 0 1rem;">
+  <div id="assessment" class="fade-in">
+    <div class="section-label" style="margin-bottom:.4rem">Наставник</div>
+    <h2 style="margin-bottom:.4rem">Самооценка</h2>
+    <p style="color:var(--muted);margin-bottom:2rem;line-height:1.65">
+      Оцените себя по каждому критерию от 1 до 10. После нажатия «Получить обратную связь» — разбор и направления роста.
+    </p>
+
+    <div class="assessment-groups">
+      <!-- Group 1 -->
+      <div>
+        <div class="group-title">Лидерство команды</div>
+
+        <div class="criterion">
+          <div class="criterion-header">
+            <span class="criterion-name">1. Общая рамка работы</span>
+            <div class="criterion-val" id="v1">5</div>
+          </div>
+          <input type="range" min="1" max="10" value="5" oninput="upd(1,this.value)">
+          <div class="range-labels"><span>1 — Хаос</span><span>10 — Полная ясность</span></div>
+        </div>
+
+        <div class="criterion">
+          <div class="criterion-header">
+            <span class="criterion-name">2. Канализация амбиций</span>
+            <div class="criterion-val" id="v2">5</div>
+          </div>
+          <input type="range" min="1" max="10" value="5" oninput="upd(2,this.value)">
+          <div class="range-labels"><span>1 — Конкуренция</span><span>10 — Синергия</span></div>
+        </div>
+
+        <div class="criterion">
+          <div class="criterion-header">
+            <span class="criterion-name">3. Эмпатия как навык</span>
+            <div class="criterion-val" id="v3">5</div>
+          </div>
+          <input type="range" min="1" max="10" value="5" oninput="upd(3,this.value)">
+          <div class="range-labels"><span>1 — Защитная реакция</span><span>10 — Открытый диалог</span></div>
+        </div>
+
+        <div class="criterion">
+          <div class="criterion-header">
+            <span class="criterion-name">4. Масштабное мышление</span>
+            <div class="criterion-val" id="v4">5</div>
+          </div>
+          <input type="range" min="1" max="10" value="5" oninput="upd(4,this.value)">
+          <div class="range-labels"><span>1 — Только рутина</span><span>10 — Стратегический взгляд</span></div>
+        </div>
+
+        <div class="criterion">
+          <div class="criterion-header">
+            <span class="criterion-name">5. Письменная культура</span>
+            <div class="criterion-val" id="v5">5</div>
+          </div>
+          <input type="range" min="1" max="10" value="5" oninput="upd(5,this.value)">
+          <div class="range-labels"><span>1 — Устные договорённости</span><span>10 — Всё задокументировано</span></div>
+        </div>
+      </div>
+
+      <!-- Group 2 -->
+      <div>
+        <div class="group-title">Личное развитие</div>
+
+        <div class="criterion">
+          <div class="criterion-header">
+            <span class="criterion-name">6. Аналитическое мышление</span>
+            <div class="criterion-val" id="v6">5</div>
+          </div>
+          <input type="range" min="1" max="10" value="5" oninput="upd(6,this.value)">
+          <div class="range-labels"><span>1 — Поверхностно</span><span>10 — Глубина и точность</span></div>
+        </div>
+
+        <div class="criterion">
+          <div class="criterion-header">
+            <span class="criterion-name">7. Письмо и коммуникация</span>
+            <div class="criterion-val" id="v7">5</div>
+          </div>
+          <input type="range" min="1" max="10" value="5" oninput="upd(7,this.value)">
+          <div class="range-labels"><span>1 — Неясно</span><span>10 — Убедительно</span></div>
+        </div>
+
+        <div class="criterion">
+          <div class="criterion-header">
+            <span class="criterion-name">8. Масштабность взгляда</span>
+            <div class="criterion-val" id="v8">5</div>
+          </div>
+          <input type="range" min="1" max="10" value="5" oninput="upd(8,this.value)">
+          <div class="range-labels"><span>1 — Следующий квартал</span><span>10 — Годы вперёд</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="assess-actions">
+      <button class="btn-filled" onclick="showResults()">Получить обратную связь</button>
+      <button class="btn-outline" onclick="resetAll()">Сбросить</button>
+    </div>
+
+    <div id="results">
+      <h3>Разбор наставника</h3>
+      <div class="radar-wrap">
+        <canvas id="radarChart" width="340" height="340"></canvas>
+      </div>
+      <div class="scores-visual" id="scoreChips"></div>
+      <div class="feedback-text" id="feedbackText"></div>
+    </div>
+  </div>
+</div>
+
+<!-- QUOTES -->
+<section id="quotes">
+  <div class="section-label">Вдохновение</div>
+  <h2>Галерея цитат</h2>
+  <p class="section-sub">Проверенные цитаты казахстанских просветителей и мировых деятелей.</p>
+
+  <div class="quotes-tabs">
+    <button class="tab-btn active" onclick="filterQuotes('all',this)">Все</button>
+    <button class="tab-btn" onclick="filterQuotes('kz',this)">Казахстан</button>
+    <button class="tab-btn" onclick="filterQuotes('world',this)">Мир</button>
+  </div>
+
+  <div class="quotes-grid" id="quotesGrid"></div>
+</section>
+
+<footer>
+  <p>Инструмент наставничества · Основан на PRD «Организация работы команды и личное наставничество»</p>
+</footer>
+
+<script>
+// ---- SLIDERS ----
+const vals = {1:5,2:5,3:5,4:5,5:5,6:5,7:5,8:5};
+function upd(i, v) {
+  vals[i] = +v;
+  document.getElementById('v'+i).textContent = v;
+  const pct = (v-1)/9;
+  const el = document.querySelector(`#v${i}`);
+  el.style.background = `hsl(${Math.round(240 + pct*120)}, 60%, 25%)`;
+}
+
+function resetAll() {
+  for(let i=1;i<=8;i++){
+    vals[i]=5;
+    document.getElementById('v'+i).textContent='5';
+    document.querySelectorAll('input[type=range]')[i-1].value=5;
+    document.getElementById('v'+i).style.background='';
+  }
+  document.getElementById('results').style.display='none';
+}
+
+// ---- RESULTS ----
+const names = [
+  'Общая рамка','Канализация амбиций','Эмпатия','Масштабное мышление',
+  'Письменная культура','Аналитика','Письмо и коммуникация','Масштабность взгляда'
+];
+
+function generateFeedback(v) {
+  const teamAvg = (v[1]+v[2]+v[3]+v[4]+v[5])/5;
+  const selfAvg = (v[6]+v[7]+v[8])/3;
+  const weakTeam = Object.entries({1:v[1],2:v[2],3:v[3],4:v[4],5:v[5]}).sort((a,b)=>a[1]-b[1]).slice(0,2);
+  const weakSelf = Object.entries({6:v[6],7:v[7],8:v[8]}).sort((a,b)=>a[1]-b[1]).slice(0,1);
+
+  const level = avg => avg >= 8 ? 'высокий' : avg >= 5 ? 'средний' : 'низкий';
+
+  const teamAdvice = {
+    1: 'Создайте один-страничный документ с целью команды, правилами принятия решений и нормами поведения. Это снимет большинство повторяющихся конфликтов.',
+    2: 'Внедрите публичные OKR, которые не пересекаются между участниками. Сделайте критерии роста явными и доступными для всех.',
+    3: 'Запустите асинхронный формат обратной связи перед каждым созвоном: три пункта — что сработало, что было сложно, что предлагаю.',
+    4: 'Раз в месяц проводите встречу о большой картине — не отчёт, а честный разговор о направлении и рисках.',
+    5: 'Начните фиксировать каждое значимое решение письменно: «решили X, потому что Y, рассматривали Z и отклонили, потому что…»'
+  };
+  const selfAdvice = {
+    6: 'Тренируйте глубину анализа: прежде чем делать вывод, явно проверяйте альтернативные объяснения и слабые места своей позиции.',
+    7: 'Практикуйте принцип «один тезис — один абзац». Перед отправкой спросите: что читатель должен сделать или понять после этого текста?',
+    8: 'Выделяйте время раз в неделю на чтение за пределами своей сферы. Формулируйте, как глобальные тенденции меняют вашу область в горизонте 3–5 лет.'
+  };
+
+  let text = `Лидерство команды: ${level(teamAvg)} уровень (среднее ${teamAvg.toFixed(1)})\n`;
+  text += `Личное развитие: ${level(selfAvg)} уровень (среднее ${selfAvg.toFixed(1)})\n\n`;
+
+  text += `Приоритеты роста в команде:\n`;
+  weakTeam.forEach(([k]) => { text += `→ ${names[k-1]}: ${teamAdvice[k]}\n`; });
+  text += `\nПриоритет личного развития:\n`;
+  weakSelf.forEach(([k]) => { text += `→ ${names[k-1]}: ${selfAdvice[k]}\n`; });
+
+  if (teamAvg >= 8 && selfAvg >= 8) {
+    text += '\nОтличный результат — теперь задача не поддерживать текущий уровень, а передавать эти практики дальше и поднимать планку среды вокруг себя.';
+  }
+  return text;
+}
+
+function showResults() {
+  const chips = document.getElementById('scoreChips');
+  chips.innerHTML = names.map((n,i) => `<div class="score-chip">${n}<span>${vals[i+1]}</span></div>`).join('');
+  document.getElementById('feedbackText').textContent = generateFeedback(vals);
+
+  drawRadar();
+
+  const r = document.getElementById('results');
+  r.style.display = 'block';
+  r.scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+// ---- RADAR CHART ----
+function drawRadar() {
+  const canvas = document.getElementById('radarChart');
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0,0,W,H);
+
+  const cx = W/2, cy = H/2, R = Math.min(W,H)/2 - 40;
+  const n = 8;
+  const data = [vals[1],vals[2],vals[3],vals[4],vals[5],vals[6],vals[7],vals[8]];
+  const labels = ['Рамка','Амбиции','Эмпатия','Масштаб\n(команда)','Письмо\n(команда)','Аналитика','Коммуник.','Масштаб\n(личный)'];
+  const angle = i => (i/n)*2*Math.PI - Math.PI/2;
+
+  // grid
+  for(let r=2;r<=10;r+=2){
+    ctx.beginPath();
+    for(let i=0;i<n;i++){
+      const a=angle(i), rr=(r/10)*R;
+      i===0 ? ctx.moveTo(cx+rr*Math.cos(a), cy+rr*Math.sin(a)) : ctx.lineTo(cx+rr*Math.cos(a), cy+rr*Math.sin(a));
+    }
+    ctx.closePath();
+    ctx.strokeStyle = 'rgba(255,255,255,.07)';
+    ctx.stroke();
+  }
+
+  // axes
+  for(let i=0;i<n;i++){
+    ctx.beginPath();
+    ctx.moveTo(cx,cy);
+    ctx.lineTo(cx+R*Math.cos(angle(i)), cy+R*Math.sin(angle(i)));
+    ctx.strokeStyle='rgba(255,255,255,.1)';
+    ctx.stroke();
+  }
+
+  // data
+  ctx.beginPath();
+  data.forEach((d,i)=>{
+    const a=angle(i), rr=(d/10)*R;
+    i===0 ? ctx.moveTo(cx+rr*Math.cos(a), cy+rr*Math.sin(a)) : ctx.lineTo(cx+rr*Math.cos(a), cy+rr*Math.sin(a));
+  });
+  ctx.closePath();
+  ctx.fillStyle='rgba(108,99,255,.25)';
+  ctx.fill();
+  ctx.strokeStyle='#6c63ff';
+  ctx.lineWidth=2;
+  ctx.stroke();
+
+  // dots
+  data.forEach((d,i)=>{
+    const a=angle(i), rr=(d/10)*R;
+    ctx.beginPath();
+    ctx.arc(cx+rr*Math.cos(a), cy+rr*Math.sin(a), 4, 0, 2*Math.PI);
+    ctx.fillStyle='#a78bfa'; ctx.fill();
+  });
+
+  // labels
+  ctx.fillStyle='#8b8fa8';
+  ctx.font='11px Segoe UI, system-ui';
+  ctx.textAlign='center';
+  data.forEach((_,i)=>{
+    const a=angle(i), rr=R+28;
+    const x=cx+rr*Math.cos(a), y=cy+rr*Math.sin(a);
+    const lines=labels[i].split('\n');
+    lines.forEach((l,j)=>ctx.fillText(l, x, y + j*13));
+  });
+}
+
+// ---- QUOTES ----
+const quotes = [
+  {group:'kz', text:'Худший человек из числа людей — это человек без стремлений.', author:'Абай Кунанбаев', role:'Поэт, философ, просветитель'},
+  {group:'kz', text:'Кто трудится только для себя, уподобляется скоту, набивающему брюхо. Достойный трудится для человечества.', author:'Абай Кунанбаев', role:'Поэт, философ, просветитель'},
+  {group:'kz', text:'Достоинство человека определяется его подходом к делу, а не завершением.', author:'Абай Кунанбаев', role:'Поэт, философ, просветитель'},
+  {group:'kz', text:'Для процветания народа прежде всего необходимы свобода и образование.', author:'Шокан Уалиханов', role:'Учёный, путешественник, востоковед'},
+  {group:'kz', text:'Если бы я готовился как другие, это было бы равносильно насмешке над собой.', author:'Шокан Уалиханов', role:'Учёный, путешественник, востоковед'},
+  {group:'kz', text:'Человек труда нигде не пропадёт, а счастье найдёт его само.', author:'Ыбырай Алтынсарин', role:'Педагог, просветитель'},
+  {group:'kz', text:'Узнать правду — достаточно секунды, но чтобы осознать её, мало будет десяти лет.', author:'Ахмет Байтурсынов', role:'Лингвист, общественный деятель'},
+  {group:'kz', text:'Только образованная, умелая, свободная женщина способна вывести свой народ на уровень передовых народов.', author:'Назипа Кулжанова', role:'Первая казахская журналист, педагог'},
+  {group:'world', text:'Единственный способ делать great work — любить то, что делаешь.', author:'Стив Джобс', role:'Основатель Apple'},
+  {group:'world', text:'Будьте голодны, будьте безрассудны.', author:'Стив Джобс', role:'Основатель Apple'},
+  {group:'world', text:'Успех — это умение двигаться от одной неудачи к другой, не теряя энтузиазма.', author:'Уинстон Черчилль', role:'Государственный деятель'},
+  {group:'world', text:'В жизни нет ничего, чего следовало бы бояться, есть только то, что нужно понять.', author:'Мария Кюри', role:'Физик, химик, дважды лауреат Нобелевской премии'},
+  {group:'world', text:'Нужно верить, что у каждого из нас есть дар для чего-то, и этот дар должен быть достигнут любой ценой.', author:'Мария Кюри', role:'Физик, химик, дважды лауреат Нобелевской премии'},
+  {group:'world', text:'Сила основана на неудачах, а не на успехах. Я стала сильной, когда плыла против течения.', author:'Коко Шанель', role:'Основательница дома Chanel'},
+  {group:'world', text:'Вас ценят ровно настолько, насколько вы цените себя сами.', author:'Коко Шанель', role:'Основательница дома Chanel'},
+];
+
+function renderQuotes(filter) {
+  const grid = document.getElementById('quotesGrid');
+  grid.innerHTML = quotes
+    .filter(q => filter==='all' || q.group===filter)
+    .map(q => `
+      <div class="quote-card">
+        <div class="quote-text">${q.text}</div>
+        <div class="quote-author">${q.author}</div>
+        <div class="quote-role">${q.role}</div>
+      </div>
+    `).join('');
+}
+
+function filterQuotes(group, btn) {
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderQuotes(group);
+}
+
+renderQuotes('all');
+
+// ---- FADE IN ----
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); });
+},{threshold:.08});
+document.querySelectorAll('.fade-in').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
